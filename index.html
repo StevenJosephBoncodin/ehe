@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Glue - Lyrics</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="lyrics" id="lyrics">
+            <!-- Lyrics will be auto-generated -->
+        </div>
+    </div>
+
+    <script>
+        const lyrics = [
+            "I've never known someone like you, ooh",
+            "Tangled in love, stuck by you, from the glue",
+            "Don't forget to kiss me or else you'll have to miss me",
+            "I guess I'm stuck forever by the glue, oh, and you",
+            "Mm-mm",
+            "Mm-mm-mm-mm",
+            "Mm-mm",
+            "Finding the right words to use for this song",
+            "I have you in mind, so it won't take so long",
+            "Never thought I'd find you, but you're here, and so I love you",
+            "I'm not wrong when I say, \"I've been stuck by the glue onto you\"",
+            "I've been stuck by glue",
+            "Right onto you",
+            "I've been stuck by glue",
+            "I've never known",
+            "I've never known someone like you, ooh",
+            "I've never known",
+            "I've never known someone like you, ooh"
+        ];
+
+        function generateLyrics() {
+            const container = document.getElementById('lyrics');
+            let fullText = '';
+            
+            function buildText() {
+                fullText += lyrics.join(' ') + ' ';
+            }
+            
+            function fillScreen() {
+                container.textContent = fullText;
+                
+                if (container.scrollHeight < window.innerHeight * 1.5) {
+                    buildText();
+                    fillScreen();
+                }
+            }
+            
+            buildText();
+            fillScreen();
+        }
+
+        function adjustImage() {
+            const lyrics = document.getElementById('lyrics');
+            const width = window.innerWidth;
+            const height = window.innerHeight;
+            
+            // For mobile - show whole image with contain
+            if (width < 768) {
+                lyrics.style.backgroundSize = 'contain';
+                lyrics.style.backgroundPosition = 'center center';
+                lyrics.style.backgroundRepeat = 'no-repeat';
+                lyrics.style.backgroundAttachment = 'fixed';
+            } 
+            // For desktop - cover the whole screen
+            else {
+                lyrics.style.backgroundSize = 'cover';
+                lyrics.style.backgroundPosition = 'center center';
+                lyrics.style.backgroundRepeat = 'no-repeat';
+                lyrics.style.backgroundAttachment = 'fixed';
+            }
+            
+            const container = document.getElementById('lyrics');
+            if (container.scrollHeight < window.innerHeight * 1.5) {
+                container.textContent = '';
+                generateLyrics();
+            }
+        }
+
+        window.addEventListener('load', () => {
+            generateLyrics();
+            setTimeout(adjustImage, 100);
+        });
+        
+        let resizeTimer;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(() => {
+                const container = document.getElementById('lyrics');
+                container.textContent = '';
+                generateLyrics();
+                setTimeout(adjustImage, 100);
+            }, 250);
+        });
+
+        window.addEventListener('orientationchange', () => {
+            setTimeout(() => {
+                const container = document.getElementById('lyrics');
+                container.textContent = '';
+                generateLyrics();
+                setTimeout(adjustImage, 300);
+            }, 500);
+        });
+    </script>
+</body>
+</html>
